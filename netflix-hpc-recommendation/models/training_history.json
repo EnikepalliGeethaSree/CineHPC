@@ -1,0 +1,146 @@
+{
+  "explicit": [
+    {
+      "epoch": 1,
+      "epoch_time_s": 0.07423401799999851,
+      "compute_s_rank0": 0.05294872799998984,
+      "communication_s_rank0": 0.020628125999991198,
+      "train_rmse": 0.6847977858361727,
+      "val_rmse": 0.8715571495749959
+    },
+    {
+      "epoch": 2,
+      "epoch_time_s": 0.08235873900000001,
+      "compute_s_rank0": 0.0637589000000105,
+      "communication_s_rank0": 0.01468092799998999,
+      "train_rmse": 0.5311698090994463,
+      "val_rmse": 0.8557072053352599
+    },
+    {
+      "epoch": 3,
+      "epoch_time_s": 0.06584083300000998,
+      "compute_s_rank0": 0.053828812999995534,
+      "communication_s_rank0": 0.010918975999999248,
+      "train_rmse": 0.47412179369611884,
+      "val_rmse": 0.8512700745881511
+    },
+    {
+      "epoch": 4,
+      "epoch_time_s": 0.05704160399997704,
+      "compute_s_rank0": 0.04457916399999817,
+      "communication_s_rank0": 0.012419836000020723,
+      "train_rmse": 0.4548369965710547,
+      "val_rmse": 0.8497666545633616
+    },
+    {
+      "epoch": 5,
+      "epoch_time_s": 0.05423984500001211,
+      "compute_s_rank0": 0.0468884009999897,
+      "communication_s_rank0": 0.0070206680000239885,
+      "train_rmse": 0.4466234161792895,
+      "val_rmse": 0.8493278898780163
+    },
+    {
+      "epoch": 6,
+      "epoch_time_s": 0.0577362670000241,
+      "compute_s_rank0": 0.04955818499996667,
+      "communication_s_rank0": 0.007348263000011457,
+      "train_rmse": 0.4423766938065383,
+      "val_rmse": 0.8493292338434323
+    },
+    {
+      "epoch": 7,
+      "epoch_time_s": 0.05402933000002008,
+      "compute_s_rank0": 0.04524455300000341,
+      "communication_s_rank0": 0.008608914999996387,
+      "train_rmse": 0.43985805722796867,
+      "val_rmse": 0.8494815365145787
+    },
+    {
+      "epoch": 8,
+      "epoch_time_s": 0.053367201000014575,
+      "compute_s_rank0": 0.04450749400001541,
+      "communication_s_rank0": 0.008827854999992724,
+      "train_rmse": 0.43821969001089717,
+      "val_rmse": 0.8496631466812767
+    },
+    {
+      "epoch": 9,
+      "epoch_time_s": 0.054931677000013224,
+      "compute_s_rank0": 0.04704826600001866,
+      "communication_s_rank0": 0.00785740999998552,
+      "train_rmse": 0.437086943592622,
+      "val_rmse": 0.8498287246347304
+    },
+    {
+      "epoch": 10,
+      "epoch_time_s": 0.07473017499998491,
+      "compute_s_rank0": 0.05981020699999817,
+      "communication_s_rank0": 0.014893264999983558,
+      "train_rmse": 0.436271557571263,
+      "val_rmse": 0.849963985035542
+    }
+  ],
+  "implicit": [
+    {
+      "epoch": 1,
+      "epoch_time_s": 0.26948124199998347,
+      "compute_s_rank0": 0.22406315899996798,
+      "communication_s_rank0": 0.045383285000013984
+    },
+    {
+      "epoch": 2,
+      "epoch_time_s": 0.23260612999999353,
+      "compute_s_rank0": 0.20938118899999836,
+      "communication_s_rank0": 0.02319989200000805
+    },
+    {
+      "epoch": 3,
+      "epoch_time_s": 0.2194590240000025,
+      "compute_s_rank0": 0.19578480799998488,
+      "communication_s_rank0": 0.02162694300000112
+    },
+    {
+      "epoch": 4,
+      "epoch_time_s": 0.2066814370000145,
+      "compute_s_rank0": 0.1905813319999936,
+      "communication_s_rank0": 0.015119434000041565
+    },
+    {
+      "epoch": 5,
+      "epoch_time_s": 0.2843271290000189,
+      "compute_s_rank0": 0.23881622399997582,
+      "communication_s_rank0": 0.044286298000002944
+    },
+    {
+      "epoch": 6,
+      "epoch_time_s": 0.2227501329999768,
+      "compute_s_rank0": 0.20494805700002416,
+      "communication_s_rank0": 0.017729140999961146
+    },
+    {
+      "epoch": 7,
+      "epoch_time_s": 0.22962607499999876,
+      "compute_s_rank0": 0.20862816700000053,
+      "communication_s_rank0": 0.020953536999996913
+    },
+    {
+      "epoch": 8,
+      "epoch_time_s": 0.2202378979999935,
+      "compute_s_rank0": 0.20497684899999058,
+      "communication_s_rank0": 0.015160121000008075
+    },
+    {
+      "epoch": 9,
+      "epoch_time_s": 0.1801043070000219,
+      "compute_s_rank0": 0.16055853299999967,
+      "communication_s_rank0": 0.019517417999992404
+    },
+    {
+      "epoch": 10,
+      "epoch_time_s": 0.1987372339999922,
+      "compute_s_rank0": 0.18386411899993504,
+      "communication_s_rank0": 0.014847254000045496
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Open MPI hostfile for the multi-container demo (docker compose --profile multinode).
+# 3 containers x 2 slots = 6 MPI ranks.
+mpi-master   slots=2
+mpi-worker-1 slots=2
+mpi-worker-2 slots=2

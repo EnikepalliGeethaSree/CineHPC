@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero" id="home">
+    <h1>Movie recommendations,<br>trained on a parallel cluster</h1>
+    <p>Pick one of the 610 MovieLens users and see what the hybrid model recommends,
+       next to the movies they actually rated highly.</p>
+
+    <div class="controls">
+        <label for="userId">User ID</label>
+        <input class="input" type="number" id="userId" min="1" value="1" aria-label="User ID">
+        <button class="btn secondary" id="randomUser" type="button">Random user</button>
+        <div class="segmented" id="methodPicker" role="group" aria-label="Recommendation method">
+            <button type="button" data-method="hybrid" class="active">Hybrid</button>
+            <button type="button" data-method="collaborative">Collaborative</button>
+            <button type="button" data-method="content">Content</button>
+            <button type="button" data-method="popular">Popular</button>
+        </div>
+        <button class="btn" id="getRecs" type="button">Get recommendations</button>
+    </div>
+</section>
+
+<section class="container" id="recommendations">
+    <h2 class="section-title" id="recTitle">Recommendations</h2>
+    <p class="section-sub" id="recSub">Movies the user has already rated are never recommended.</p>
+    <div id="recNotice"></div>
+    <div id="recommendationsContainer"><div class="loading">Loading…</div></div>
+</section>
+
+<section class="container" id="history">
+    <h2 class="section-title" id="historyTitle">Their highest-rated movies</h2>
+    <div class="chips" id="favGenres"></div>
+    <div id="historyContainer"></div>
+</section>
+
+<section class="container" id="explore">
+    <h2 class="section-title">Explore the catalogue</h2>
+    <p class="section-sub">Search the 9,742 MovieLens titles, then open “Similar” to see neighbours from the trained model.</p>
+    <div class="controls" style="margin: 0 0 18px 14px;">
+        <input class="input wide" type="search" id="searchInput" placeholder="Search a title, e.g. Matrix, Toy Story, Amélie" aria-label="Search movies">
+        <button class="btn" id="searchBtn" type="button">Search</button>
+    </div>
+    <div id="searchResults"></div>
+
+    <div id="similarSection" class="hidden" style="margin-top: 26px;">
+        <h3 class="section-title" id="similarTitle">Similar movies</h3>
+        <div class="controls" style="margin: 6px 0 16px 14px;">
+            <div class="segmented" id="similarPicker" role="group" aria-label="Similarity method">
+                <button type="button" data-method="collaborative" class="active">Watched together (ALS)</button>
+                <button type="button" data-method="content">Same genres &amp; tags</button>
+            </div>
+        </div>
+        <div id="similarResults"></div>
+    </div>
+</section>
+
+<section class="container" id="model">
+    <h2 class="section-title">Model &amp; HPC training</h2>
+    <p class="section-sub">Measured during the last training run and on the held-out test split (20% of each user's ratings).</p>
+    <div id="statsContainer"><div class="loading">Loading statistics…</div></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+{% endblock %}

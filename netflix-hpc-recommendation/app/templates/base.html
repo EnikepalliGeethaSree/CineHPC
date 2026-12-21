@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CineHPC — HPC Movie Recommendations{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <a class="brand" href="{{ url_for('index') }}">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="">
+            <span>CineHPC</span>
+        </a>
+        <nav class="nav">
+            <a href="{{ url_for('index') }}#recommendations">Recommendations</a>
+            <a href="{{ url_for('index') }}#explore">Explore</a>
+            <a href="{{ url_for('index') }}#model">Model &amp; HPC</a>
+        </nav>
+    </header>
+
+    {% block content %}{% endblock %}
+
+    <footer>
+        <p>Hybrid recommender trained with distributed ALS (MPI + OpenMP-style threads).</p>
+        <p>Data: <a href="https://grouplens.org/datasets/movielens/" target="_blank" rel="noopener">MovieLens ml-latest-small</a>
+           by GroupLens Research. Movie links go to TMDB and IMDb.</p>
+    </footer>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

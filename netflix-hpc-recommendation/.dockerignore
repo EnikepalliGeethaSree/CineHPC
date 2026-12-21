@@ -1,0 +1,11 @@
+venv/
+.venv/
+**/__pycache__/
+**/*.pyc
+.pytest_cache/
+notebooks/.ipynb_checkpoints/
+reports/
+cloud/
+*.pem
+*.tfstate*
+.terraform/

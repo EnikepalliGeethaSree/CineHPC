@@ -1,0 +1,59 @@
+# Web app Deployment. The image has the trained models baked in:
+#   docker build -f docker/Dockerfile.app -t netflix-hpc-app:latest .
+# (for a remote cluster, push it to a registry and change "image" below)
+#   kubectl apply -f cloud/kubernetes/deployment.yml -f cloud/kubernetes/service.yml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: netflix-hpc-app
+  labels: { app: netflix-hpc-app }
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: netflix-hpc-app }
+  template:
+    metadata:
+      labels: { app: netflix-hpc-app }
+    spec:
+      containers:
+        - name: app
+          image: netflix-hpc-app:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+              name: http
+          env:
+            - { name: MODEL_DIR, value: /app/models }
+            - { name: WEB_CONCURRENCY, value: "2" }
+          resources:
+            requests: { cpu: 250m, memory: 384Mi }
+            limits: { cpu: "1", memory: 1Gi }
+          readinessProbe:
+            httpGet: { path: /health, port: http }
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /health, port: http }
+            initialDelaySeconds: 30
+            periodSeconds: 20
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            allowPrivilegeEscalation: false
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: netflix-hpc-app
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: netflix-hpc-app
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: { type: Utilization, averageUtilization: 70 }

@@ -1,0 +1,34 @@
+# HPC training image: Open MPI + mpi4py + numba (OpenMP-style threads).
+# Build from the project root:  docker build -f docker/Dockerfile.training -t netflix-hpc-training .
+FROM python:3.11-slim
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    OMPI_ALLOW_RUN_AS_ROOT=1 \
+    OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1 \
+    NUMBA_CACHE_DIR=/tmp/numba_cache \
+    MPI_PROCS=4 \
+    THREADS=2
+
+WORKDIR /workspace
+
+COPY requirements-hpc.txt .
+# One layer: install a C compiler only to build mpi4py, then remove it again
+# (keeps the image ~400 MB smaller; Open MPI runtime libraries stay).
+# mpi4py 3.1.4 does not build with setuptools >= 70 (removed distutils 'dry_run'), so pin it for the build.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        gcc libc6-dev openmpi-bin libopenmpi-dev \
+    && echo "setuptools<70" > /tmp/build-constraints.txt \
+    && PIP_CONSTRAINT=/tmp/build-constraints.txt pip install --no-cache-dir -r requirements-hpc.txt \
+    && apt-get purge -y --auto-remove gcc libc6-dev libopenmpi-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY preprocessing/ ./preprocessing/
+COPY hpc_training/ ./hpc_training/
+COPY scripts/ ./scripts/
+COPY docker/train_entrypoint.sh ./docker/train_entrypoint.sh
+COPY data/raw/ ./data/raw/
+RUN chmod +x docker/train_entrypoint.sh scripts/*.sh
+
+# Preprocess, then train with $MPI_PROCS ranks x $THREADS threads; models go to /workspace/models.
+CMD ["./docker/train_entrypoint.sh"]

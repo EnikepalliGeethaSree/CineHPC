@@ -1,0 +1,14 @@
+# Exposes the app. On Docker Desktop / cloud providers a LoadBalancer gets an
+# external address (Docker Desktop: http://localhost). Use NodePort elsewhere.
+apiVersion: v1
+kind: Service
+metadata:
+  name: netflix-hpc-app
+  labels: { app: netflix-hpc-app }
+spec:
+  type: LoadBalancer
+  selector: { app: netflix-hpc-app }
+  ports:
+    - name: http
+      port: 80
+      targetPort: 5000

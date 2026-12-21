@@ -1,0 +1,41 @@
+# Node image for the multi-container MPI demo (docker compose --profile multinode).
+# Same software as the training image plus an SSH server, so mpirun on the
+# master can start ranks on the worker containers.
+#
+# WARNING: the SSH key is generated at build time and shared by all
+# containers built from this image. That is fine for a local demo on a private
+# Docker network, never for a real cluster.
+FROM python:3.11-slim
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    OMPI_ALLOW_RUN_AS_ROOT=1 \
+    OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1 \
+    NUMBA_CACHE_DIR=/tmp/numba_cache
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        build-essential openmpi-bin libopenmpi-dev openssh-server openssh-client \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN mkdir -p /var/run/sshd /root/.ssh \
+    && ssh-keygen -t ed25519 -N "" -f /root/.ssh/id_ed25519 \
+    && cat /root/.ssh/id_ed25519.pub >> /root/.ssh/authorized_keys \
+    && chmod 700 /root/.ssh && chmod 600 /root/.ssh/authorized_keys \
+    && printf "Host *\n  StrictHostKeyChecking no\n  UserKnownHostsFile /dev/null\n  LogLevel ERROR\n" > /root/.ssh/config \
+    && sed -i 's/#\?PermitRootLogin.*/PermitRootLogin prohibit-password/' /etc/ssh/sshd_config
+
+WORKDIR /workspace
+COPY requirements-hpc.txt .
+RUN pip install --no-cache-dir -r requirements-hpc.txt
+
+COPY preprocessing/ ./preprocessing/
+COPY hpc_training/ ./hpc_training/
+COPY scripts/ ./scripts/
+COPY docker/mpi-cluster/hostfile ./docker/mpi-cluster/hostfile
+# Every node gets the same preprocessed data (the split is deterministic), so
+# rank 0 can run on any node (needed for the Kubernetes MPIJob).
+COPY data/raw/ ./data/raw/
+RUN python preprocessing/data_preprocessor.py
+
+EXPOSE 22
+CMD ["/usr/sbin/sshd", "-D"]

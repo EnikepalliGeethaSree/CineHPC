@@ -1,0 +1,4 @@
+# Everything: app + training + tests.
+-r requirements.txt
+-r requirements-hpc.txt
+pytest==9.2.0

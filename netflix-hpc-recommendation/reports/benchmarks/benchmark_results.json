@@ -1,0 +1,289 @@
+{
+  "generated_at": "2026-12-21T13:50:55+00:00",
+  "machine": {
+    "logical_cores": 12,
+    "physical_cores": 6,
+    "launcher": "C:\\Program Files\\Microsoft MPI\\Bin\\mpiexec.EXE",
+    "platform": "win32"
+  },
+  "settings": {
+    "epochs": 10,
+    "implicit_epochs": 10,
+    "repeats": 3,
+    "metric": "training time measured inside train.py (JIT + evaluation excluded), median of repeats",
+    "blas_threads": 1
+  },
+  "baseline": "numba backend, 1 MPI rank x 1 thread",
+  "runs": [
+    {
+      "backend": "numpy",
+      "ranks": 1,
+      "threads": 1,
+      "cores": 1,
+      "training_s_median": 44.27319310000166,
+      "training_s_all": [
+        48.096502400003374,
+        44.24998620006954,
+        44.27319310000166
+      ],
+      "explicit_s_median": 11.731622100051027,
+      "implicit_s_median": 32.54795959999319,
+      "communication_s_median": 0.19250450003892183,
+      "threading_layer": "omp",
+      "speedup_vs_1x1": 0.17521633649724458,
+      "efficiency": 0.17521633649724458
+    },
+    {
+      "backend": "numba",
+      "ranks": 1,
+      "threads": 1,
+      "cores": 1,
+      "training_s_median": 7.757386700017378,
+      "training_s_all": [
+        7.890799799992237,
+        7.757386700017378,
+        7.757164900016505
+      ],
+      "explicit_s_median": 1.626322900003288,
+      "implicit_s_median": 6.165935600001831,
+      "communication_s_median": 0.1979796001687646,
+      "threading_layer": "omp",
+      "speedup_vs_1x1": 1.0,
+      "efficiency": 1.0
+    },
+    {
+      "backend": "numba",
+      "ranks": 1,
+      "threads": 2,
+      "cores": 2,
+      "training_s_median": 5.60401389998151,
+      "training_s_all": [
+        5.60401389998151,
+        5.535092500038445,
+        5.756014000042342
+      ],
+      "explicit_s_median": 1.184920699975919,
+      "implicit_s_median": 4.419093200005591,
+      "communication_s_median": 0.22494149988051504,
+      "threading_layer": "omp",
+      "speedup_vs_1x1": 1.384255435205643,
+      "efficiency": 0.6921277176028215
+    },
+    {
+      "backend": "numba",
+      "ranks": 1,
+      "threads": 4,
+      "cores": 4,
+      "training_s_median": 4.155017899989616,
+      "training_s_all": [
+        4.155017899989616,
+        4.181989300006535,
+        3.8820743000833318
+      ],
+      "explicit_s_median": 0.9199892000178806,
+      "implicit_s_median": 3.225143800023943,
+      "communication_s_median": 0.2175833999644965,
+      "threading_layer": "omp",
+      "speedup_vs_1x1": 1.8669923660345156,
+      "efficiency": 0.4667480915086289
+    },
+    {
+      "backend": "numba",
+      "ranks": 2,
+      "threads": 1,
+      "cores": 2,
+      "training_s_median": 5.11043930001324,
+      "training_s_all": [
+        5.050008999940474,
+        5.11043930001324,
+        5.167645700043067
+      ],
+      "explicit_s_median": 1.1059664999484085,
+      "implicit_s_median": 4.029005500022322,
+      "communication_s_median": 1.0066645998158492,
+      "threading_layer": "omp",
+      "speedup_vs_1x1": 1.5179490929473087,
+      "efficiency": 0.7589745464736544
+    },
+    {
+      "backend": "numba",
+      "ranks": 4,
+      "threads": 1,
+      "cores": 4,
+      "training_s_median": 3.4222882000613026,
+      "training_s_all": [
+        3.4596249000169337,
+        3.4222882000613026,
+        3.4077595000271685
+      ],
+      "explicit_s_median": 0.8105557000380941,
+      "implicit_s_median": 2.6117325000232086,
+      "communication_s_median": 1.1098049501742935,
+      "threading_layer": "omp",
+      "speedup_vs_1x1": 2.2667251401791413,
+      "efficiency": 0.5666812850447853
+    },
+    {
+      "backend": "numba",
+      "ranks": 2,
+      "threads": 2,
+      "cores": 4,
+      "training_s_median": 3.6241383999586105,
+      "training_s_all": [
+        3.8444871999672614,
+        3.6241383999586105,
+        3.5483754000160843
+      ],
+      "explicit_s_median": 0.8478216999792494,
+      "implicit_s_median": 2.776316699979361,
+      "communication_s_median": 0.8132195001235232,
+      "threading_layer": "omp",
+      "speedup_vs_1x1": 2.140477499453655,
+      "efficiency": 0.5351193748634138
+    },
+    {
+      "backend": "numba",
+      "ranks": 4,
+      "threads": 2,
+      "cores": 8,
+      "training_s_median": 2.8976318999775685,
+      "training_s_all": [
+        2.8976318999775685,
+        2.8755436999490485,
+        2.9061025000410154
+      ],
+      "explicit_s_median": 0.7159927999600768,
+      "implicit_s_median": 2.1595508999889717,
+      "communication_s_median": 0.9668064249854069,
+      "threading_layer": "omp",
+      "speedup_vs_1x1": 2.677147052418021,
+      "efficiency": 0.33464338155225265
+    },
+    {
+      "backend": "numba",
+      "ranks": 2,
+      "threads": 4,
+      "cores": 8,
+      "training_s_median": 2.9019280000356957,
+      "training_s_all": [
+        2.9019280000356957,
+        2.7981013000244275,
+        2.9763183999457397
+      ],
+      "explicit_s_median": 0.7018199000158347,
+      "implicit_s_median": 2.200108100019861,
+      "communication_s_median": 0.6629525998141617,
+      "threading_layer": "omp",
+      "speedup_vs_1x1": 2.673183724724375,
+      "efficiency": 0.3341479655905469
+    },
+    {
+      "backend": "numba",
+      "ranks": 1,
+      "threads": 8,
+      "cores": 8,
+      "training_s_median": 3.3210587999783456,
+      "training_s_all": [
+        3.181294399953913,
+        3.542026600043755,
+        3.3210587999783456
+      ],
+      "explicit_s_median": 0.8240785999805667,
+      "implicit_s_median": 2.496980199997779,
+      "communication_s_median": 0.2423583995550871,
+      "threading_layer": "omp",
+      "speedup_vs_1x1": 2.3358173303248826,
+      "efficiency": 0.2919771662906103
+    },
+    {
+      "backend": "numba",
+      "ranks": 8,
+      "threads": 1,
+      "cores": 8,
+      "training_s_median": 2.82832850003615,
+      "training_s_all": [
+        2.82832850003615,
+        2.711341699992772,
+        2.8453576000174507
+      ],
+      "explicit_s_median": 0.7326444000354968,
+      "implicit_s_median": 2.0752259000437334,
+      "communication_s_median": 1.1280734375177417,
+      "threading_layer": "omp",
+      "speedup_vs_1x1": 2.7427460070208345,
+      "efficiency": 0.3428432508776043
+    },
+    {
+      "backend": "numba",
+      "ranks": 4,
+      "threads": 3,
+      "cores": 12,
+      "training_s_median": 2.445562000037171,
+      "training_s_all": [
+        2.593956199940294,
+        2.445562000037171,
+        2.3910065999953076
+      ],
+      "explicit_s_median": 0.6702091000042856,
+      "implicit_s_median": 1.7753529000328854,
+      "communication_s_median": 0.724201750010252,
+      "threading_layer": "omp",
+      "speedup_vs_1x1": 3.1720261845332365,
+      "efficiency": 0.2643355153777697
+    },
+    {
+      "backend": "numba",
+      "ranks": 6,
+      "threads": 2,
+      "cores": 12,
+      "training_s_median": 2.8034894000156783,
+      "training_s_all": [
+        2.540015900041908,
+        2.912572699948214,
+        2.8034894000156783
+      ],
+      "explicit_s_median": 0.7209665999980643,
+      "implicit_s_median": 1.9639506000094116,
+      "communication_s_median": 1.0290187999198679,
+      "threading_layer": "omp",
+      "speedup_vs_1x1": 2.7670469165940115,
+      "efficiency": 0.23058724304950096
+    },
+    {
+      "backend": "numba",
+      "ranks": 12,
+      "threads": 1,
+      "cores": 12,
+      "training_s_median": 4.2886786999879405,
+      "training_s_all": [
+        4.091063600033522,
+        4.2886786999879405,
+        4.712061599944718
+      ],
+      "explicit_s_median": 1.425304199976381,
+      "implicit_s_median": 2.8633745000115596,
+      "communication_s_median": 2.3270692666507484,
+      "threading_layer": "omp",
+      "speedup_vs_1x1": 1.8088057517666667,
+      "efficiency": 0.15073381264722222
+    },
+    {
+      "backend": "numba",
+      "ranks": 1,
+      "threads": 12,
+      "cores": 12,
+      "training_s_median": 2.6711467999848537,
+      "training_s_all": [
+        2.6711467999848537,
+        2.6447372000548057,
+        2.6735966000705957
+      ],
+      "explicit_s_median": 0.6440703000407666,
+      "implicit_s_median": 2.0206885000225157,
+      "communication_s_median": 0.159240199951455,
+      "threading_layer": "omp",
+      "speedup_vs_1x1": 2.9041409105861815,
+      "efficiency": 0.24201174254884847
+    }
+  ]
+}

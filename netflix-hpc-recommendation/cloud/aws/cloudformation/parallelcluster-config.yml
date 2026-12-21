@@ -1,0 +1,39 @@
+# AWS ParallelCluster v3 configuration: a Slurm HPC cluster for multi-node MPI training.
+# (ParallelCluster builds its own CloudFormation stack from this file.)
+#
+# cloud/aws/setup_parallelcluster.sh fills in ${REGION}, ${SUBNET_ID} and ${KEY_NAME}
+# and creates the cluster. Compute nodes scale from 0, so idle cost is the head node only.
+Region: ${REGION}
+Image:
+  Os: ubuntu2204
+HeadNode:
+  InstanceType: c5.large
+  Networking:
+    SubnetId: ${SUBNET_ID}
+  Ssh:
+    KeyName: ${KEY_NAME}
+Scheduling:
+  Scheduler: slurm
+  SlurmSettings:
+    ScaledownIdletime: 10
+  SlurmQueues:
+    - Name: compute
+      CapacityType: ONDEMAND
+      ComputeResources:
+        - Name: c5-2xlarge
+          InstanceType: c5.2xlarge   # 8 vCPU = 4 physical cores
+          MinCount: 0
+          MaxCount: 4
+          DisableSimultaneousMultithreading: true
+      Networking:
+        SubnetIds:
+          - ${SUBNET_ID}
+        PlacementGroup:
+          Enabled: true
+SharedStorage:
+  - MountDir: /shared
+    Name: shared-ebs
+    StorageType: Ebs
+    EbsSettings:
+      VolumeType: gp3
+      Size: 50

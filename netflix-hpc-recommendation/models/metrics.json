@@ -1,0 +1,291 @@
+{
+  "split": "test (20% of each user's ratings, never used for training or tuning)",
+  "test": {
+    "rating_prediction": {
+      "als": {
+        "rmse": 0.8613201379776001,
+        "mae": 0.657815158367157,
+        "n": 20164
+      },
+      "global_mean_baseline": {
+        "rmse": 1.04422046691026,
+        "mae": 0.8265781232322689,
+        "n": 20164
+      },
+      "bias_baseline": {
+        "rmse": 0.8769607627476493,
+        "mae": 0.675523072892751,
+        "n": 20164
+      }
+    },
+    "ranking": {
+      "popular": {
+        "precision@10": 0.11043046357615895,
+        "recall@10": 0.09189954274643312,
+        "ndcg@10": 0.14666818380355617,
+        "hit_rate@10": 0.5364238410596026,
+        "coverage@10": 0.005645657975774995,
+        "users_evaluated": 604
+      },
+      "collaborative": {
+        "precision@10": 0.20513245033112582,
+        "recall@10": 0.20304762625303222,
+        "ndcg@10": 0.2770881810169574,
+        "hit_rate@10": 0.7599337748344371,
+        "coverage@10": 0.051529460069800866,
+        "users_evaluated": 604
+      },
+      "content": {
+        "precision@10": 0.0041390728476821195,
+        "recall@10": 0.0030024398340846993,
+        "ndcg@10": 0.005993232075660809,
+        "hit_rate@10": 0.0347682119205298,
+        "coverage@10": 0.3398686101416547,
+        "users_evaluated": 604
+      },
+      "hybrid": {
+        "precision@10": 0.2077814569536424,
+        "recall@10": 0.2072662422402974,
+        "ndcg@10": 0.2823735223443634,
+        "hit_rate@10": 0.7698675496688742,
+        "coverage@10": 0.05337712995278177,
+        "users_evaluated": 604
+      }
+    },
+    "protocol": {
+      "k": 10,
+      "relevance_threshold": 4.0,
+      "candidates": "all movies not in the user's known history"
+    }
+  },
+  "validation": {
+    "rating_prediction": {
+      "als": {
+        "rmse": 0.8499639630317688,
+        "mae": 0.6532671451568604,
+        "n": 10093
+      },
+      "bias_baseline": {
+        "rmse": 0.8650398551066395,
+        "mae": 0.670553255297843,
+        "n": 10093
+      }
+    },
+    "hybrid_weight_search": [
+      {
+        "weights": {
+          "collaborative": 1.0,
+          "content": 0.0,
+          "popularity": 0.0
+        },
+        "precision@10": 0.09965576592082616,
+        "recall@10": 0.19730990688281397,
+        "ndcg@10": 0.1682234719368186,
+        "hit_rate@10": 0.5731497418244407,
+        "coverage@10": 0.04906590022582632,
+        "users_evaluated": 581
+      },
+      {
+        "weights": {
+          "collaborative": 1.0,
+          "content": 0.0,
+          "popularity": 0.1
+        },
+        "precision@10": 0.09982788296041308,
+        "recall@10": 0.19636686276178772,
+        "ndcg@10": 0.16834998613744673,
+        "hit_rate@10": 0.5748709122203098,
+        "coverage@10": 0.047012933689180865,
+        "users_evaluated": 581
+      },
+      {
+        "weights": {
+          "collaborative": 1.0,
+          "content": 0.0,
+          "popularity": 0.25
+        },
+        "precision@10": 0.09965576592082616,
+        "recall@10": 0.19411805464030957,
+        "ndcg@10": 0.1678915715352435,
+        "hit_rate@10": 0.5731497418244407,
+        "coverage@10": 0.0435228905768836,
+        "users_evaluated": 581
+      },
+      {
+        "weights": {
+          "collaborative": 1.0,
+          "content": 0.0,
+          "popularity": 0.5
+        },
+        "precision@10": 0.09793459552495698,
+        "recall@10": 0.19114978448427086,
+        "ndcg@10": 0.16685788900993648,
+        "hit_rate@10": 0.5714285714285714,
+        "coverage@10": 0.03910901252309587,
+        "users_evaluated": 581
+      },
+      {
+        "weights": {
+          "collaborative": 1.0,
+          "content": 0.1,
+          "popularity": 0.0
+        },
+        "precision@10": 0.10103270223752152,
+        "recall@10": 0.20019651975010128,
+        "ndcg@10": 0.1714417035877252,
+        "hit_rate@10": 0.5783132530120482,
+        "coverage@10": 0.04947649353315541,
+        "users_evaluated": 581
+      },
+      {
+        "weights": {
+          "collaborative": 1.0,
+          "content": 0.1,
+          "popularity": 0.1
+        },
+        "precision@10": 0.10017211703958691,
+        "recall@10": 0.19936552548809314,
+        "ndcg@10": 0.17059838422929913,
+        "hit_rate@10": 0.576592082616179,
+        "coverage@10": 0.047320878669677685,
+        "users_evaluated": 581
+      },
+      {
+        "weights": {
+          "collaborative": 1.0,
+          "content": 0.1,
+          "popularity": 0.25
+        },
+        "precision@10": 0.10017211703958692,
+        "recall@10": 0.19531047274792793,
+        "ndcg@10": 0.16950390224286843,
+        "hit_rate@10": 0.576592082616179,
+        "coverage@10": 0.043933483884212685,
+        "users_evaluated": 581
+      },
+      {
+        "weights": {
+          "collaborative": 1.0,
+          "content": 0.1,
+          "popularity": 0.5
+        },
+        "precision@10": 0.10017211703958692,
+        "recall@10": 0.19440662529716296,
+        "ndcg@10": 0.1704663393168508,
+        "hit_rate@10": 0.576592082616179,
+        "coverage@10": 0.03910901252309587,
+        "users_evaluated": 581
+      },
+      {
+        "weights": {
+          "collaborative": 1.0,
+          "content": 0.25,
+          "popularity": 0.0
+        },
+        "precision@10": 0.1017211703958692,
+        "recall@10": 0.20166870140441623,
+        "ndcg@10": 0.1725273693960231,
+        "hit_rate@10": 0.5886402753872634,
+        "coverage@10": 0.049784438513652225,
+        "users_evaluated": 581
+      },
+      {
+        "weights": {
+          "collaborative": 1.0,
+          "content": 0.25,
+          "popularity": 0.1
+        },
+        "precision@10": 0.1025817555938038,
+        "recall@10": 0.20163859860150699,
+        "ndcg@10": 0.17335907073772194,
+        "hit_rate@10": 0.5920826161790017,
+        "coverage@10": 0.04752617532334223,
+        "users_evaluated": 581
+      },
+      {
+        "weights": {
+          "collaborative": 1.0,
+          "content": 0.25,
+          "popularity": 0.25
+        },
+        "precision@10": 0.10137693631669535,
+        "recall@10": 0.19729428393655593,
+        "ndcg@10": 0.17209443874541375,
+        "hit_rate@10": 0.5817555938037866,
+        "coverage@10": 0.04475467049887087,
+        "users_evaluated": 581
+      },
+      {
+        "weights": {
+          "collaborative": 1.0,
+          "content": 0.25,
+          "popularity": 0.5
+        },
+        "precision@10": 0.10068846815834767,
+        "recall@10": 0.1927219578333188,
+        "ndcg@10": 0.17134299532029437,
+        "hit_rate@10": 0.5731497418244407,
+        "coverage@10": 0.03941695750359269,
+        "users_evaluated": 581
+      },
+      {
+        "weights": {
+          "collaborative": 1.0,
+          "content": 0.5,
+          "popularity": 0.0
+        },
+        "precision@10": 0.10206540447504303,
+        "recall@10": 0.19977468912746266,
+        "ndcg@10": 0.1732917206020415,
+        "hit_rate@10": 0.5869191049913941,
+        "coverage@10": 0.0521453500307945,
+        "users_evaluated": 581
+      },
+      {
+        "weights": {
+          "collaborative": 1.0,
+          "content": 0.5,
+          "popularity": 0.1
+        },
+        "precision@10": 0.10275387263339071,
+        "recall@10": 0.20264798172731124,
+        "ndcg@10": 0.17522820504251588,
+        "hit_rate@10": 0.5920826161790017,
+        "coverage@10": 0.050092383494149045,
+        "users_evaluated": 581
+      },
+      {
+        "weights": {
+          "collaborative": 1.0,
+          "content": 0.5,
+          "popularity": 0.25
+        },
+        "precision@10": 0.10206540447504303,
+        "recall@10": 0.20068708619116132,
+        "ndcg@10": 0.17513374528952846,
+        "hit_rate@10": 0.5886402753872634,
+        "coverage@10": 0.046191747074522685,
+        "users_evaluated": 581
+      },
+      {
+        "weights": {
+          "collaborative": 1.0,
+          "content": 0.5,
+          "popularity": 0.5
+        },
+        "precision@10": 0.10223752151462995,
+        "recall@10": 0.1961693200387409,
+        "ndcg@10": 0.1751890075797369,
+        "hit_rate@10": 0.5869191049913941,
+        "coverage@10": 0.041983165674399504,
+        "users_evaluated": 581
+      }
+    ]
+  },
+  "hybrid_weights": {
+    "collaborative": 1.0,
+    "content": 0.5,
+    "popularity": 0.1
+  },
+  "generated_at": "2026-12-21T14:31:31+00:00"
+}

@@ -1,0 +1,141 @@
+{
+  "timestamp": "2026-12-21T14:31:31+00:00",
+  "mpi": {
+    "size": 4,
+    "library": "Open MPI v5.0.7, package: Debian OpenMPI, ident: 5.0.7, repo rev: v5.0.7, Feb 14, 2025\u0000",
+    "hosts": [
+      "ebd52bd90b25"
+    ],
+    "rank_hosts": [
+      "ebd52bd90b25",
+      "ebd52bd90b25",
+      "ebd52bd90b25",
+      "ebd52bd90b25"
+    ]
+  },
+  "threads_per_rank": 2,
+  "backend": "numba",
+  "threading_layer": "omp",
+  "platform": {
+    "python": "3.11.18",
+    "numpy": "1.26.4",
+    "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+    "cpu_count": 12
+  },
+  "hyperparams": {
+    "explicit": {
+      "factors": 64,
+      "reg": 0.1,
+      "epochs": 10
+    },
+    "implicit": {
+      "factors": 128,
+      "reg": 50.0,
+      "alpha": 2.0,
+      "epochs": 10
+    }
+  },
+  "timings_s": {
+    "jit_warmup": 35.292107036000004,
+    "data_load_and_scatter": 0.16847207499998262,
+    "explicit_training": 0.7583973159999857,
+    "implicit_training": 2.320066351999998,
+    "training_total": 3.0784636679999835,
+    "evaluation": 16.498453163999983,
+    "wall_total": 55.096359543999995
+  },
+  "per_rank": {
+    "explicit": [
+      {
+        "rank": 0,
+        "compute_s": 0.5081727109999861,
+        "communication_s": 0.11320424199999479,
+        "user_rows": 168,
+        "item_rows": 2069,
+        "nnz": 17023
+      },
+      {
+        "rank": 1,
+        "compute_s": 0.3058438020000267,
+        "communication_s": 0.3035116449999009,
+        "user_rows": 150,
+        "item_rows": 2450,
+        "nnz": 17877
+      },
+      {
+        "rank": 2,
+        "compute_s": 0.26429394799993133,
+        "communication_s": 0.3454568450000295,
+        "user_rows": 156,
+        "item_rows": 2558,
+        "nnz": 17734
+      },
+      {
+        "rank": 3,
+        "compute_s": 0.24843521300005023,
+        "communication_s": 0.3754025120000506,
+        "user_rows": 136,
+        "item_rows": 2665,
+        "nnz": 17945
+      }
+    ],
+    "implicit": [
+      {
+        "rank": 0,
+        "compute_s": 2.0216024369998706,
+        "communication_s": 0.2378233230000717,
+        "user_rows": 168,
+        "item_rows": 2069,
+        "nnz": 17023
+      },
+      {
+        "rank": 1,
+        "compute_s": 1.4312239939999927,
+        "communication_s": 0.8228417840000191,
+        "user_rows": 150,
+        "item_rows": 2450,
+        "nnz": 17877
+      },
+      {
+        "rank": 2,
+        "compute_s": 1.263602308999907,
+        "communication_s": 0.9918607680000662,
+        "user_rows": 156,
+        "item_rows": 2558,
+        "nnz": 17734
+      },
+      {
+        "rank": 3,
+        "compute_s": 1.137793186999886,
+        "communication_s": 1.1186596490000795,
+        "user_rows": 136,
+        "item_rows": 2665,
+        "nnz": 17945
+      }
+    ]
+  },
+  "dataset": {
+    "n_users": 610,
+    "n_items": 9742,
+    "n_rated_items": 9724,
+    "n_ratings": 100836,
+    "n_train": 70579,
+    "n_val": 10093,
+    "n_test": 20164,
+    "density_percent": 1.6968,
+    "rating_mean": 3.501556873321533,
+    "rating_std": 1.0425240993499756,
+    "rating_min": 0.5,
+    "rating_max": 5.0,
+    "split": {
+      "val_fraction": 0.1,
+      "test_fraction": 0.2,
+      "seed": 42,
+      "strategy": "random per-user"
+    },
+    "n_features": 573,
+    "n_genre_features": 19,
+    "n_tag_features": 542,
+    "n_decade_features": 12
+  }
+}

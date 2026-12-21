@@ -1,0 +1,11 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.pem
+deploy-bundle.tar.gz

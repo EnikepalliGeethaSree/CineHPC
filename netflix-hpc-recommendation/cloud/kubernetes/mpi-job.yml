@@ -1,0 +1,79 @@
+# Distributed training on Kubernetes with the Kubeflow MPI Operator (v2beta1).
+# Install the operator first:
+#   kubectl apply --server-side -f https://raw.githubusercontent.com/kubeflow/mpi-operator/v0.6.0/deploy/v2beta1/mpi-operator.yaml
+# Build the node image (has SSH, Open MPI, mpi4py and the preprocessed data):
+#   docker build -f docker/mpi-cluster/Dockerfile.mpi-worker -t netflix-hpc-mpi-node:latest .
+# Run:
+#   kubectl apply -f cloud/kubernetes/mpi-job.yml
+#   kubectl logs -f -l training.kubeflow.org/job-role=launcher
+#
+# 2 worker pods x 2 ranks x 2 threads. Rank 0 runs on worker 0 and writes the
+# models to the "models" volume.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: netflix-hpc-models
+spec:
+  # ReadWriteOnce is enough on a single-node cluster (Docker Desktop, minikube).
+  # On a multi-node cluster both worker pods mount it, so use a ReadWriteMany
+  # storage class (e.g. EFS on EKS) and change this to [ReadWriteMany].
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: kubeflow.org/v2beta1
+kind: MPIJob
+metadata:
+  name: netflix-hpc-training
+spec:
+  slotsPerWorker: 2
+  runPolicy:
+    cleanPodPolicy: Running
+    backoffLimit: 1
+  mpiReplicaSpecs:
+    Launcher:
+      replicas: 1
+      template:
+        spec:
+          containers:
+            - name: launcher
+              image: netflix-hpc-mpi-node:latest
+              imagePullPolicy: IfNotPresent
+              command:
+                - mpirun
+                - --allow-run-as-root
+                - --bind-to
+                - none
+                - -np
+                - "4"
+                - -x
+                - NUMBA_CACHE_DIR=/tmp/numba_cache
+                - python
+                - /workspace/hpc_training/train.py
+                - --threads
+                - "2"
+                - --data-dir
+                - /workspace/data/processed
+                - --output-dir
+                - /models
+              resources:
+                requests: { cpu: 100m, memory: 256Mi }
+    Worker:
+      replicas: 2
+      template:
+        spec:
+          containers:
+            - name: worker
+              image: netflix-hpc-mpi-node:latest
+              imagePullPolicy: IfNotPresent
+              resources:
+                requests: { cpu: "4", memory: 2Gi }
+                limits: { cpu: "4", memory: 4Gi }
+              volumeMounts:
+                - name: models
+                  mountPath: /models
+          volumes:
+            - name: models
+              persistentVolumeClaim:
+                claimName: netflix-hpc-models

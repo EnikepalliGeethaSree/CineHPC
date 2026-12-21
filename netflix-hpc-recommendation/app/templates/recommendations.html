@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Recommendations for user {{ result.user_id }} — CineHPC{% endblock %}
+
+{% macro card(m, rank=None) -%}
+{%- set hue = (m.item_id * 47) % 360 -%}
+<article class="movie-card">
+    <div class="title-card" style="background: linear-gradient(135deg, hsl({{ hue }},55%,34%), hsl({{ (hue + 40) % 360 }},60%,16%));">
+        {% if rank %}<span class="tc-rank">{{ rank }}</span>{% endif %}
+        {% if m.year %}<span class="tc-year">{{ m.year }}</span>{% endif %}
+        <div class="tc-title">{{ m.title }}</div>
+        <div class="tc-genre">{{ m.genres[:2] | join(' · ') }}</div>
+    </div>
+    <div class="movie-info">
+        <div class="movie-meta">{{ m.genres | join(', ') or 'No genre listed' }}</div>
+        {% if m.user_rating is defined %}
+        <div class="movie-user-rating">Rated {{ m.user_rating }} ★</div>
+        {% elif m.predicted_rating is defined %}
+        <div class="movie-score">Predicted {{ m.predicted_rating }} ★</div>
+        {% endif %}
+        <div class="movie-meta">
+            {% if m.avg_rating %}Avg {{ m.avg_rating }} ★ · {{ m.n_ratings }} ratings{% else %}No ratings yet{% endif %}
+        </div>
+        <div class="movie-actions">
+            {% if m.tmdb_url %}<a href="{{ m.tmdb_url }}" target="_blank" rel="noopener">TMDB</a>{% endif %}
+            {% if m.imdb_url %}<a href="{{ m.imdb_url }}" target="_blank" rel="noopener">IMDb</a>{% endif %}
+        </div>
+    </div>
+</article>
+{%- endmacro %}
+
+{% block content %}
+<section class="container">
+    <h2 class="section-title">
+        {% if result.cold_start %}Popular movies (user {{ result.user_id }} is not in the dataset)
+        {% else %}Top {{ result.recommendations | length }} for user {{ result.user_id }} — {{ method }}{% endif %}
+    </h2>
+    <p class="section-sub">
+        {% for m_ in ['hybrid', 'collaborative', 'content', 'popular'] %}
+        <a href="{{ url_for('recommendations_page', user_id=result.user_id, method=m_) }}">{{ m_ }}</a>{% if not loop.last %} · {% endif %}
+        {% endfor %}
+    </p>
+    <div class="movies-grid">
+        {% for m in result.recommendations %}{{ card(m, loop.index) }}{% endfor %}
+    </div>
+</section>
+
+{% if history %}
+<section class="container">
+    <h2 class="section-title">User {{ result.user_id }} rated {{ history.n_rated }} movies (average {{ history.avg_rating }} ★)</h2>
+    <div class="chips">{% for g in history.favourite_genres %}<span class="chip">{{ g }}</span>{% endfor %}</div>
+    <div class="movies-row">
+        {% for m in history.history %}{{ card(m) }}{% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,86 @@
+# Run from the project root:
+#
+#   docker compose -f docker/docker-compose.yml up --build
+#       1. "trainer" preprocesses the data and trains with MPI (4 ranks x 2 threads),
+#          writing the models to ./models
+#       2. "app" starts when training succeeded: http://localhost:5000
+#
+#   docker compose -f docker/docker-compose.yml up --build --no-deps app
+#       serve the models already in ./models without retraining
+#
+#   docker compose -f docker/docker-compose.yml --profile multinode up -d --build
+#   docker exec mpi-master mpirun --hostfile docker/mpi-cluster/hostfile -np 6 --bind-to none \
+#       python hpc_training/train.py --threads 1 --output-dir models
+#       multi-container MPI over SSH (3 "nodes" x 2 ranks)
+
+name: netflix-hpc
+
+services:
+  trainer:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.training
+    image: netflix-hpc-training:latest
+    environment:
+      MPI_PROCS: "4"
+      THREADS: "2"
+    volumes:
+      - ../data:/workspace/data
+      - ../models:/workspace/models
+    restart: "no"
+
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.app
+    image: netflix-hpc-app:latest
+    ports:
+      - "5000:5000"
+    environment:
+      MODEL_DIR: /app/models
+      WEB_CONCURRENCY: "2"
+    volumes:
+      - ../models:/app/models:ro
+    depends_on:
+      trainer:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------- multinode
+  mpi-master:
+    profiles: ["multinode"]
+    build:
+      context: ..
+      dockerfile: docker/mpi-cluster/Dockerfile.mpi-worker
+    image: netflix-hpc-mpi-node:latest
+    container_name: mpi-master
+    hostname: mpi-master
+    volumes:
+      - ../models:/workspace/models
+    networks: [hpc-network]
+
+  mpi-worker-1:
+    profiles: ["multinode"]
+    build:
+      context: ..
+      dockerfile: docker/mpi-cluster/Dockerfile.mpi-worker
+    image: netflix-hpc-mpi-node:latest
+    container_name: mpi-worker-1
+    hostname: mpi-worker-1
+    depends_on: [mpi-master]
+    networks: [hpc-network]
+
+  mpi-worker-2:
+    profiles: ["multinode"]
+    build:
+      context: ..
+      dockerfile: docker/mpi-cluster/Dockerfile.mpi-worker
+    image: netflix-hpc-mpi-node:latest
+    container_name: mpi-worker-2
+    hostname: mpi-worker-2
+    depends_on: [mpi-master]
+    networks: [hpc-network]
+
+networks:
+  hpc-network:
+    driver: bridge

@@ -1,0 +1,9 @@
+# Web app / API serving (used by docker/Dockerfile.app).
+# Versions are the ones the project was tested with (Python 3.11).
+Flask==3.0.0
+Flask-Cors==4.0.0
+Werkzeug==3.0.1
+Jinja2==3.1.2
+numpy==1.26.4
+scipy==1.17.1
+gunicorn==21.2.0
