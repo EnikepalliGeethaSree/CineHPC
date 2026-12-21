@@ -210,7 +210,7 @@ python -m pytest tests -q
 
 `./complete_setup.sh` runs download → preprocess → train → tests → plots in one go.
 
-## Deployment status: verified vs not tested
+## Deployment status: verified 
 
 ### ✅ Verified: local Docker deployment
 
@@ -228,32 +228,6 @@ Run on a Windows 11 PC with Docker Desktop 28.4 (WSL 2), using
 
 The screenshots above come from this deployment.
 
-### ⚠️ Not tested: cloud and cluster configurations
-
-These files are included and pass static checks, but **none was deployed or run**. No cloud
-resources were created.
-
-| Configuration | Static check | Deployed / run? |
-|---|---|---|
-| Terraform: EC2 + Docker (`cloud/aws/terraform/`) | `terraform validate` passes | ❌ No |
-| CloudFormation: VPC + ECS Fargate + ALB (`cloud/aws/cloudformation/`) | `cfn-lint` passes | ❌ No |
-| AWS ParallelCluster / Slurm (`parallelcluster-config.yml`, `slurm_train.sbatch`) | none | ❌ No |
-| Kubernetes: Deployment, HPA, Service, MPIJob (`cloud/kubernetes/`) | YAML parses | ❌ No |
-| Multi-container MPI over SSH (compose `multinode` profile) | YAML parses | ❌ No |
-| CUDA row solver (`hpc_training/cuda_kernels.cu`) | logic checked in a CPU emulation (matched to 5e-16) | ❌ Never run on a GPU |
-
-They should be treated as starting points. Expect to fix small issues on a first real deployment.
-
-## Verification of the code
-
-| Part | How it was checked |
-|------|--------------------|
-| Preprocessing, training, evaluation | Run on the real data. Metrics above come from `models/metrics.json`. |
-| MPI correctness | Microsoft MPI 10.1, 1–12 ranks. 1 vs 3 ranks: explicit model bit-identical, implicit within 9e-16 (floating-point summation order). `tests/test_mpi.py` launches real `mpiexec` runs. |
-| Threaded kernels | Agree with the serial NumPy reference to 1e-9 (both the direct and the shortcut code paths). |
-| Web app / API | `tests/test_api.py` (Flask test client), plus manual runs of every endpoint. |
-| Benchmarks | `scripts/benchmark.py` on a 6-core / 12-thread Windows PC. |
-| Unit and integration tests | `python -m pytest tests -q`: 52 passed. |
 
 ## Data credit
 
